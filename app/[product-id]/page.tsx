@@ -1,5 +1,5 @@
 "use client";
-import { Spinner } from "@/components/ui/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
 import { usePosts } from "@/hooks/use-posts";
 import Image from "next/image";
 import { useParams } from "next/navigation";
@@ -12,8 +12,17 @@ const Page = () => {
 
   if (isLoading) {
     return (
-      <div className="w-full py-10 flex items-center justify-center">
-        <Spinner className="w-32 h-32"/>
+      <div className="flex flex-col gap-25">
+        <Skeleton className="w-full h-100 rounded-none bg-gray-200" />
+        <div className="flex flex-col gap-11 items-start mx-auto px-17.5 sm:px-25 md:px-30 lg:px-50 pb-25 w-full">
+          <Skeleton className="h-10 w-36 rounded-full bg-gray-200" />
+          <Skeleton className="h-12 w-3/4 bg-gray-200" />
+          <div className="flex flex-col gap-3 w-full">
+            <Skeleton className="h-6 w-full bg-gray-200" />
+            <Skeleton className="h-6 w-full bg-gray-200" />
+            <Skeleton className="h-6 w-2/3 bg-gray-200" />
+          </div>
+        </div>
       </div>
     );
   }
